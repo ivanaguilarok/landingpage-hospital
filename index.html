@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dra. María Juliana Becker - La Punta, San Luis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!--
+    <style>
+        .icon::before { content: '★'; margin-right: 8px; color: var(--color-secundario); }
+        .burger-icon { cursor: pointer; display: none; font-size: 24px; }
+    </style>
+    -->
+</head>
+<body>
+
+    <header id="header">
+        <div class="contenedor-header">
+            <div class="logo">
+                <span class="icon">🏥</span>
+                <!--<h1>Hosp. María J. Becker</h1>-->
+                <img src="/assets/img/logo-hospital.png" alt="Logo Hospital María Juliana Becker" class="logo-hospital">
+            </div>
+
+            <div id="burger-menu" class="burger-icon">
+                &#9776;
+            </div>
+
+            <nav id="nav">
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#especialidades">Especialidades</a></li>
+                    <li><a href="#" class="btn-cita">Pedir Cita</a></li>
+                    <li><a href="#footer">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="seccion-principal">
+            <div class="hero-contenido">
+                <h2>Cuidado de la Salud para La Punta y Región.</h2>
+                <p>El Hospital Dra. María Juliana Becker ofrece atención primaria, urgencias 24/7 y especialidades esenciales en San Luis.</p>
+                <a href="#" class="btn-primario">Pedir Cita Ahora</a>
+            </div>
+        </section>
+
+        <section id="servicios" class="seccion-tarjetas">
+            <h3>Nuestros Servicios Clave</h3>
+            <div class="contenedor-servicios">
+                <article class="tarjeta-servicio">
+                    <span class="icon">🚑</span>
+                    <h4>Guardia y Urgencias 24/7</h4>
+                    <p>Atención médica de emergencia sin turno previo, disponible las 24 horas del día.</p>
+                </article>
+                <article class="tarjeta-servicio">
+                    <span class="icon">🩺</span>
+                    <h4>Medicina General y Familiar</h4>
+                    <p>Consultas esenciales y seguimiento médico continuo para toda la familia.</p>
+                </article>
+                <article class="tarjeta-servicio">
+                    <span class="icon">💉</span>
+                    <h4>Vacunación y Salud Preventiva</h4>
+                    <p>Calendario completo de vacunas y programas de promoción de la salud.</p>
+                </article>
+                <article class="tarjeta-servicio">
+                    <span class="icon">🦷</span>
+                    <h4>Odontología</h4>
+                    <p>Tratamientos dentales primarios y control de la salud bucal.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="especialidades" class="seccion-lista">
+            <h3>Algunas de Nuestras Especialidades</h3>
+            <ul class="lista-especialidades">
+                <li><span class="icon">👶</span> Pediatría</li>
+                <li><span class="icon">🤰</span> Ginecología</li>
+                <li><span class="icon">🧠</span> Psicología</li>
+                <li><span class="icon">🍽️</span> Nutrición</li>
+                <li><span class="icon">👁️</span> Oftalmología (Turnos)</li>
+            </ul>
+            <p>Consulte disponibilidad de turnos en cada especialidad.</p>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="contenedor-footer">
+            <div class="footer-columna contacto-info">
+                <h4>Contacto Hospital</h4>
+                <p><strong>Teléfono Guardia:</strong> <a href="tel:+542664452000">(0266) 4452000</a></p>
+                <p><strong>Dirección:</strong> Av. Serrana y Calle 8, La Punta, San Luis</p>
+                <p><strong>Horario Admin.:</strong> Lunes a Viernes (Consulte)</p>
+            </div>
+
+            <div class="footer-columna enlaces-utiles">
+                <h4>Información de Interés</h4>
+                <ul style="list-style-type: none;">
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Aviso Legal y Misión</a></li>
+                    <li><a href="#">Turnos Web</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna redes-sociales">
+                <h4>Síguenos</h4>
+                <div class="iconos-sociales">
+                    <a href="#" class="social-icon icon">F</a>
+                    <a href="#" class="social-icon icon">T</a>
+                    <a href="#" class="social-icon icon">I</a>
+                </div>
+            </div>
+        </div>
+        <img class="logo-gob" src="/assets/img/logo-gob.png" alt="Gobierno de San Luis" class="logo-gobierno">
+        <div class="copyright">
+            <p>&copy; 2025 Hospital Dra. María Juliana Becker. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

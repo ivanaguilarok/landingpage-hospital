@@ -1,0 +1,409 @@
+/* ===================================== */
+/* 1. RESET Y VARIABLES GLOBALES         */
+/* ===================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Paleta de Colores: Basada en el azul de salud, con un verde/turquesa de acento (similar a San Luis) */
+    --color-primario: #004d99;
+    /* Azul institucional profundo */
+    --color-secundario: #00a187;
+    /* Turquesa/Verde Salud para acciones positivas */
+    --color-fondo: #f8f9fa;
+    --color-texto-oscuro: #343a40;
+    --color-texto-claro: #ffffff;
+    --color-bordes: #e9ecef;
+
+    /* Tipografía */
+    --font-principal: 'Open Sans', sans-serif;
+
+    /* Espaciado */
+    --espaciado-principal: 20px;
+}
+
+body {
+    font-family: var(--font-principal);
+    line-height: 1.6;
+    color: var(--color-texto-oscuro);
+    background-color: var(--color-fondo);
+    transition: background-color 0.3s ease;
+}
+
+a {
+    color: var(--color-primario);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #003366;
+}
+
+/* Clases de utilidad */
+.btn-primario {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--color-secundario);
+    color: var(--color-texto-claro);
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primario:hover {
+    background-color: #007a63;
+    /* Tono más oscuro de turquesa */
+}
+
+/* ===================================== */
+/* 2. CABECERA Y NAVEGACIÓN              */
+/* ===================================== */
+#header {
+    background-color: var(--color-texto-claro);
+    border-bottom: 1px solid var(--color-bordes);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: padding 0.3s, box-shadow 0.3s;
+}
+
+#header.scrolled {
+    padding: 5px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.contenedor-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--espaciado-principal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--color-primario);
+}
+
+.logo-hospital {
+    height: 50px;
+    width: 100px;
+}
+
+.logo h1 {
+    font-size: 1.5em;
+    margin-left: 10px;
+    font-weight: 700;
+}
+
+#nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+#nav a {
+    font-weight: 400;
+    padding: 5px 5px;
+    display: block;
+}
+
+.btn-cita {
+    background-color: var(--color-primario);
+    color: var(--color-texto-claro) !important;
+    padding: 8px 25px;
+    border-radius: 5px;
+}
+
+.btn-cita:hover {
+    background-color: #003366;
+}
+
+.burger-icon { 
+    cursor: pointer;
+    display: none;
+    font-size: 24px; 
+    color: var(--color-primario);
+}
+
+/* ===================================== */
+/* 3. SECCIÓN HERO                       */
+/* ===================================== */
+#hero {
+    min-height: 50vh;
+    /* Usar una imagen de fondo que evoque San Luis o el hospital */
+    background: url('/assets/img/hero-hospital.jpg') center/cover no-repeat;
+    color: var(--color-texto-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 20px;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 77, 153, 0.75);
+    /* Oscurecer con el azul primario */
+    z-index: 1;
+}
+
+.hero-contenido {
+    z-index: 2;
+    max-width: 800px;
+}
+
+#hero h2 {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+#hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* ===================================== */
+/* 4. SECCIONES DE CONTENIDO GENERAL     */
+/* ===================================== */
+.seccion-principal {
+    padding: 60px var(--espaciado-principal);
+    text-align: center;
+}
+
+.seccion-principal h3 {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--color-primario);
+}
+
+.seccion-tarjetas h3 {
+    margin: 40px 0;
+    text-align: center;
+}
+
+/* Servicios (CSS Grid) */
+.contenedor-servicios {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    text-align: left;
+}
+
+.tarjeta-servicio {
+    background-color: var(--color-texto-claro);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--color-secundario);
+    /* Borde turquesa/verde */
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-servicio h4 {
+    color: var(--color-texto-oscuro);
+    margin: 15px 0 10px;
+}
+
+/* Especialidades (Flexbox) */
+.seccion-lista h3 {
+    margin: 40px 0;
+    text-align: center;
+}
+
+.lista-especialidades {
+    list-style: none;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.lista-especialidades li {
+    background-color: var(--color-primario);
+    color: var(--color-texto-claro);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    flex-grow: 1;
+    min-width: 150px;
+}
+
+.seccion-lista p {
+    text-align: center;
+    margin: 40px 0;
+}
+
+/* ===================================== */
+/* 5. PIE DE PÁGINA (FOOTER)             */
+/* ===================================== */
+#footer {
+    background-color: var(--color-texto-oscuro);
+    color: var(--color-texto-claro);
+    padding-top: 40px;
+    font-size: 0.9em;
+}
+
+.contenedor-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--espaciado-principal) 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    text-align: left;
+}
+
+.footer-columna {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-columna h4 {
+    color: var(--color-secundario);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.footer-columna a {
+    color: #cccccc;
+    display: block;
+    padding: 3px 0;
+}
+
+.iconos-sociales a {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    margin-right: 10px;
+    border: 1px solid var(--color-texto-claro);
+    border-radius: 50%;
+    color: var(--color-texto-claro);
+}
+
+.logo-gob {
+    height: 50px;
+    display: block;
+    margin: 0 auto 15px;
+    filter: brightness(0) invert(1);
+}
+
+.copyright {
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.8em;
+}
+
+/* ===================================== */
+/* 6. RESPONSIVE DESIGN (Media Queries)  */
+/* ===================================== */
+
+/* PUNTO DE RUPTURA 1: TABLETA (max-width: 768px) */
+@media (max-width: 768px) {
+
+    /* ... (Mismo código responsive para tabletas) ... */
+    :root {
+        --espaciado-principal: 15px;
+    }
+
+    .burger-icon {
+        display: block;
+        z-index: 1010;
+    }
+
+    #nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 70%;
+        background-color: var(--color-texto-claro);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid var(--color-bordes);
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        transform: translateY(-10px);
+    }
+
+    #nav.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    #nav ul {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    #nav li {
+        border-bottom: 1px solid var(--color-bordes);
+    }
+
+    #nav li:last-child {
+        border-bottom: none;
+    }
+
+    #hero h2 {
+        font-size: 2.2em;
+    }
+
+    .contenedor-footer {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-columna {
+        min-width: 100%;
+    }
+}
+
+/* PUNTO DE RUPTURA 2: MÓVIL (max-width: 500px) */
+@media (max-width: 500px) {
+    .logo h1 {
+        font-size: 1.3em;
+    }
+
+    #hero h2 {
+        font-size: 1.8em;
+    }
+
+    .contenedor-servicios {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-especialidades {
+        flex-direction: column;
+    }
+
+    .lista-especialidades li {
+        width: 100%;
+        text-align: center;
+    }
+}
